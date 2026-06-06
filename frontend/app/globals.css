@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f5fb;
+  --bg-soft: #ffffff;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-border: rgba(38, 40, 70, 0.10);
+  --text: #2c2f3a;
+  --muted: #6b7080;
+  --brand: #7c6cf0;   /* soft violet */
+  --brand-2: #38a4bd; /* soft teal */
+  --accent: #1fae8b;  /* mint green */
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --font-sans: var(--font-geist-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(124, 108, 240, 0.10), transparent 60%),
+    radial-gradient(1000px 600px at 100% 0%, rgba(56, 164, 189, 0.09), transparent 55%),
+    radial-gradient(900px 500px at 50% 115%, rgba(31, 174, 139, 0.07), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reusable bits */
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(38, 40, 70, 0.06);
+}
+
+.card-hover {
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 108, 240, 0.40);
+  box-shadow: 0 14px 36px rgba(124, 108, 240, 0.14);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, var(--brand), var(--accent) 50%, var(--brand-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-grad {
+  background: linear-gradient(100deg, var(--brand), var(--brand-2));
+  color: #ffffff;
+  transition: filter 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 6px 18px rgba(124, 108, 240, 0.28);
+}
+.btn-grad:hover {
+  filter: brightness(1.12);
+}
+.btn-grad:active {
+  transform: scale(0.98);
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(38, 40, 70, 0.18);
+  border-radius: 8px;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
