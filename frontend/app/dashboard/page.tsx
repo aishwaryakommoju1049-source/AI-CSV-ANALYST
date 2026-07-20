@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Rows3, Columns3, Hash, Database as DbIcon, Wand2, Brain, Terminal,
-  BarChart3, Bot, ArrowRight, FileSpreadsheet, History, Activity, LogOut, X, ScanSearch,
+  BarChart3, Bot, ArrowRight, FileSpreadsheet, History, Activity, LogOut, X, ScanSearch, Rocket, Boxes, Code2, Braces,
 } from 'lucide-react'
 import KPICard from '@/components/KPICARD'
 import UploadBox from '@/components/UploadBox'
@@ -18,6 +18,10 @@ const OPS = [
   { href: '/dashboard/feature-engineering', title: 'Feature Engineering', desc: 'Encode, scale, impute & derive new columns.', icon: Wand2 },
   { href: '/dashboard/warehouse', title: 'Data Warehouse', desc: 'Model star schemas & load to warehouse.', icon: DbIcon },
   { href: '/dashboard/ml', title: 'ML Prediction', desc: 'Predict churn, behaviour & outcomes.', icon: Brain },
+  { href: '/dashboard/mlops', title: 'MLOps', desc: 'Deploy, version, monitor models & track drift.', icon: Rocket },
+  { href: '/dashboard/big-data', title: 'Big Data Technologies', desc: 'Hadoop, HDFS, MapReduce, Spark, Hive & Kafka.', icon: Boxes },
+  { href: '/dashboard/python-analysis', title: 'Analysing Data using Python', desc: 'pandas, NumPy, Matplotlib & Seaborn — explore and visualize.', icon: Code2 },
+  { href: '/dashboard/programming', title: 'Programming with Data', desc: 'Code in Python, R, MATLAB or Scala — notebook or in-browser IDE.', icon: Braces },
   { href: '/dashboard/sql', title: 'SQL / PostgreSQL', desc: 'Generate queries, open in PostgreSQL.', icon: Terminal },
   { href: '/dashboard/dashboards', title: 'Power BI Dashboards', desc: 'Build interactive BI dashboards.', icon: BarChart3 },
   { href: '/dashboard/assistant', title: 'AI Assistant', desc: 'Ask Llama / GPT about your data.', icon: Bot },

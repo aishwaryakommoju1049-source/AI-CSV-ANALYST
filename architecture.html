@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV Analyst — Architecture</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    body { margin: 0; background: #efece3; color: #2b2a27;
+           font-family: 'EB Garamond', Georgia, serif; }
+    header { padding: 22px 32px; border-bottom: 1px solid #cfc9bb; }
+    header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 28px; }
+    header p { margin: 4px 0 0; color: #847f73; }
+    .wrap { padding: 24px; overflow: auto; }
+    .mermaid { background: #faf9f5; border: 1px solid #cfc9bb; border-radius: 14px; padding: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>• CSV Analyst — Web App Architecture</h1>
+    <p>Next.js 16 frontend (App Router) + FastAPI backend. Auto-rendered flowchart.</p>
+  </header>
+  <div class="wrap">
+    <pre class="mermaid">
+flowchart TB
+
+%% ---------------- FRONTEND ----------------
+subgraph FE["🖥️ Frontend — Next.js 16 (App Router)"]
+  direction TB
+
+  Root["app/layout.tsx<br/>root layout · globals.css"]
+  Landing["app/page.tsx<br/>landing"]
+  Login["app/login/page.tsx<br/>auth form (org-email gate)"]
+
+  subgraph DASH["app/dashboard/*"]
+    direction TB
+    DLayout["layout.tsx<br/>auth guard + Sidebar"]
+    Overview["page.tsx — Overview<br/>UploadBox · KPIs · property grid"]
+
+    DC["data-collection"]
+    FE2["feature-engineering"]
+    WH["warehouse"]
+    ML["ml"]
+    MLO["mlops"]
+    BD["big-data"]
+    PA["python-analysis"]
+    SQL["sql"]
+    BI["dashboards"]
+    AS["assistant"]
+
+    subgraph PROG["programming"]
+      direction TB
+      PHub["page.tsx — hub"]
+      PLangs["langs.ts (config)"]
+      PLang["[lang]/page.tsx<br/>external tool OR in-browser IDE"]
+    end
+  end
+
+  subgraph COMP["components/"]
+    direction LR
+    Sidebar["Sidebar"]
+    UploadBox["UploadBox"]
+    KPICard["KPICARD"]
+    PageHeader["PageHeader"]
+    AIChat["AIChat"]
+    SalesChart["SalesChart"]
+  end
+
+  subgraph LIB["lib/"]
+    direction LR
+    Session["session.ts"]
+    Mock["mock.ts"]
+  end
+end
+
+%% ---------------- BACKEND ----------------
+subgraph BE["⚙️ Backend — FastAPI"]
+  direction TB
+  Main["main.py<br/>app + CORS"]
+  RUpload["routes/upload.py"]
+  RAi["routes/ai.py"]
+  Uploads[("uploads/")]
+  Main --> RUpload
+  Main --> RAi
+  RUpload --> Uploads
+end
+
+%% ---------------- EDGES ----------------
+Root --> Landing
+Root --> Login
+Login -->|saveSession| Session
+Login --> DLayout
+DLayout -->|getSession guard| Session
+DLayout --> Sidebar
+DLayout --> Overview
+
+Overview --> DC & FE2 & WH & ML & MLO & BD & PA & PROG & SQL & BI & AS
+Sidebar -.nav.-> DC & FE2 & WH & ML & MLO & BD & PA & PROG & SQL & BI & AS
+
+PHub --> PLang
+PLang --> PLangs
+PHub --> PLangs
+
+Overview --> UploadBox
+Overview --> KPICard
+DC & FE2 & WH & ML & MLO & BD & PA & SQL & BI & AS --> PageHeader
+AS --> AIChat
+BI --> SalesChart
+ML --> SalesChart
+
+UploadBox -->|POST /upload| RUpload
+AIChat -->|POST /ai| RAi
+DC & FE2 & WH & ML --> Mock
+
+classDef fe fill:#e7e3f7,stroke:#9d8cff,color:#2b2a27;
+classDef be fill:#dff0ea,stroke:#1fae8b,color:#2b2a27;
+classDef new fill:#fdeccd,stroke:#e0a83c,color:#2b2a27;
+class MLO,BD,PA,PROG,PHub,PLang,PLangs new;
+class Main,RUpload,RAi,Uploads be;
+    </pre>
+  </div>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', flowchart: { curve: 'basis' } });
+  </script>
+</body>
+</html>

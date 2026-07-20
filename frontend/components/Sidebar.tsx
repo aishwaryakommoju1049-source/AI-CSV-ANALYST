@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard, Wand2, Database, Brain,
-  Terminal, BarChart3, Bot, LogOut, Sparkles, ScanSearch,
+  Terminal, BarChart3, Bot, LogOut, Sparkles, ScanSearch, Rocket, Boxes, Code2, Braces,
 } from 'lucide-react'
 import { clearSession, getSession } from '@/lib/session'
 
@@ -14,6 +14,10 @@ const NAV = [
   { href: '/dashboard/feature-engineering', label: 'Feature Engineering', icon: Wand2 },
   { href: '/dashboard/warehouse', label: 'Data Warehouse', icon: Database },
   { href: '/dashboard/ml', label: 'ML Prediction', icon: Brain },
+  { href: '/dashboard/mlops', label: 'MLOps', icon: Rocket },
+  { href: '/dashboard/big-data', label: 'Big Data Technologies', icon: Boxes },
+  { href: '/dashboard/python-analysis', label: 'Analysing Data using Python', icon: Code2 },
+  { href: '/dashboard/programming', label: 'Programming with Data', icon: Braces },
   { href: '/dashboard/sql', label: 'SQL / PostgreSQL', icon: Terminal },
   { href: '/dashboard/dashboards', label: 'Power BI Dashboards', icon: BarChart3 },
   { href: '/dashboard/assistant', label: 'AI Assistant', icon: Bot },
